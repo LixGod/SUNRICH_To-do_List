@@ -62,6 +62,9 @@
   --medium: var(--amber);
   --low: var(--tertiary);
 
+  --shadow-soft:
+    0 10px 30px -14px light-dark(rgba(15, 23, 42, 0.22), rgba(0, 0, 0, 0.62)),
+    0 2px 6px -2px light-dark(rgba(15, 23, 42, 0.08), rgba(0, 0, 0, 0.4));
   --shadow-card: var(--glass-shadow);
   --shadow-elevated:
     0 18px 40px -10px light-dark(rgba(15, 23, 42, 0.18), rgba(0, 0, 0, 0.6)),
@@ -88,9 +91,11 @@ html, body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--surface);
   background-image:
-    radial-gradient(at 8% 0%, light-dark(rgba(200, 35, 54, 0.09), rgba(200, 35, 54, 0.1)), transparent 42%),
-    linear-gradient(155deg, light-dark(#e6ebf4, #10141c), light-dark(#e9e6ed, #171b25));
-  background-size: 100% 100%, 100% 100%;
+    radial-gradient(1100px circle at 10% -6%, light-dark(rgba(200, 35, 54, 0.12), rgba(200, 35, 54, 0.17)), transparent 46%),
+    radial-gradient(1000px circle at 94% 4%, light-dark(rgba(99, 102, 241, 0.09), rgba(129, 140, 248, 0.13)), transparent 48%),
+    radial-gradient(900px circle at 50% 112%, light-dark(rgba(14, 165, 233, 0.08), rgba(56, 189, 248, 0.11)), transparent 55%),
+    linear-gradient(155deg, light-dark(#e7ecf6, #0b0e15), light-dark(#ece9f1, #131722));
+  background-size: 100% 100%;
   background-attachment: fixed;
   color: var(--on-surface);
   -webkit-font-smoothing: antialiased;
