@@ -660,12 +660,29 @@ app-admin { display: block; }
   border: 1px solid var(--border);
   box-shadow: var(--shadow-soft), inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
   border-radius: 14px;
+  position: relative;
+  overflow: hidden;
   padding: 1.15rem 1.3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* State-coloured accent along the top edge: crimson (open), red (overdue), green (completed) */
+.metric-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--primary-gradient);
+  opacity: 0.5;
+}
+.metric-tile.overdue-tile::before { opacity: 0.85; }
+.metric-tile:has(.progress-ring-wrap)::before {
+  background: linear-gradient(90deg, var(--tertiary-container), var(--tertiary));
+  opacity: 0.75;
 }
 
 @media (hover: hover) {
@@ -1209,6 +1226,19 @@ app-admin { display: block; }
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* Tinted badge behind the section-title icon so panel headers read as designed */
+.panel-title-row > .material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  font-size: 19px;
 }
 
 .panel-title-row h2 {
