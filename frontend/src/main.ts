@@ -1,5 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { httpRetryInterceptor } from './app/http-retry.interceptor';
 import { isDevMode } from '@angular/core';
 import { provideServiceWorker } from '@angular/service-worker';
 import { providePrimeNG } from 'primeng/config';
@@ -18,7 +19,7 @@ const Sunrich = definePreset(Aura, {
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([httpRetryInterceptor])),
     providePrimeNG({
       theme: { preset: Sunrich, options: { darkModeSelector: '.app-dark' } }
     }),
