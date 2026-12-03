@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
@@ -19,7 +19,7 @@ import type { Task } from './app.component';
   imports: [FormsModule, ScrollingModule, DecimalPipe, DatePipe, TagModule, SkeletonModule, TooltipModule, SelectButtonModule, PaginatorModule, ProgressBarModule, MenuModule],
   templateUrl: './my-tasks.component.html'
 })
-export class MyTasksComponent implements AfterViewInit {
+export class MyTasksComponent {
   readonly statusOptions = [
     { label: 'Active', value: 'ACTIVE' },
     { label: 'In Progress', value: 'IN_PROGRESS' },
@@ -28,7 +28,6 @@ export class MyTasksComponent implements AfterViewInit {
   ];
   @Input({ required: true }) app!: AppComponent;
   @ViewChild(CdkVirtualScrollViewport) viewport?: CdkVirtualScrollViewport;
-  @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
   @ViewChild('taskMenu') taskMenu?: Menu;
   taskMenuItems: MenuItem[] = [];
 
@@ -41,13 +40,6 @@ export class MyTasksComponent implements AfterViewInit {
       ] : [])
     ];
     this.taskMenu?.toggle(event);
-  }
-
-  ngAfterViewInit(): void {
-    if (this.app.focusSearchOnLoad) {
-      this.searchInput?.nativeElement.focus();
-      this.app.focusSearchOnLoad = false;
-    }
   }
 
   onPageChange(page: number): void {

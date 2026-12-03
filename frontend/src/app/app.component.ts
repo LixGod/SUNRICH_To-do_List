@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, HostListener, OnDestroy, OnInit, ViewEncapsulation, computed, effect, inject, signal } from '@angular/core';
+import { ApplicationRef, Component, OnDestroy, OnInit, ViewEncapsulation, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -99,7 +99,6 @@ export class AppComponent implements OnInit, OnDestroy {
   private confirmation = inject(ConfirmationService);
   private dateTimer?: ReturnType<typeof setInterval>;
 
-  focusSearchOnLoad = false;
   editDialogOpen = signal(false);
   horizonDialogOpen = false;
   profileDialogOpen = false;
@@ -479,27 +478,6 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void { clearInterval(this.dateTimer); }
-
-  @HostListener('window:keydown', ['$event'])
-  handleKeyboardShortcuts(e: KeyboardEvent): void {
-    if (!this.account() || this.showingAdmin()) return;
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      this.activeTab.set('my-tasks');
-      this.loadList();
-      this.focusSearchOnLoad = true;
-      setTimeout(() => {
-        const input = document.querySelector<HTMLInputElement>('#taskSearchInput');
-        if (input) {
-          input.focus();
-          this.focusSearchOnLoad = false;
-        }
-      }, 50);
-    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'n') {
-      e.preventDefault();
-      this.openNewTask();
-    }
-  }
 
   openNewTask(prefillStatus: TaskStatus = 'ACTIVE'): void {
     this.editingTask = {
@@ -1017,7 +995,6 @@ export class AppComponent implements OnInit, OnDestroy {
     this.currentPassword = '';
     this.newPassword = '';
     this.signInPassword = '';
-    this.focusSearchOnLoad = false;
     this.listRequestId++;
     this.loading.set(false);
     this.listLoading.set(false);

@@ -18,7 +18,6 @@
               <button type="button" class="btn-primary" (click)="app.openNewTask()">
                 <span class="material-symbols-outlined inline-ic">add</span>
                 <span>New Task</span>
-                <kbd>Ctrl N</kbd>
               </button>
             </div>
           </header>
@@ -88,7 +87,6 @@
               <div class="search-field-wrap">
                 <span class="material-symbols-outlined search-ic">search</span>
                 <input
-                  #searchInput
                   id="taskSearchInput"
                   type="search"
                   [ngModel]="app.searchQuery()"
@@ -283,7 +281,7 @@
 
             <div class="empty-focus-card" (click)="app.openNewTask()" style="cursor:pointer">
               <span class="material-symbols-outlined text-primary">add_task</span>
-              <p><strong>Quick Capture Initiative</strong> — Click here or press <kbd>Ctrl+N</kbd> to log a new strategic commitment.</p>
+              <p><strong>Quick Capture Initiative</strong> — Click or tap here to log a new strategic commitment.</p>
             </div>
           </section>
 
